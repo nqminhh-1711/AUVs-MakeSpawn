@@ -1,0 +1,144 @@
+[
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\auv_ga_ndqn_w_radi.py",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\code\\auv_ga_ndqn_w_radi.py",
+    "sha256": "a8eaca08cecf83a36af4e71b7aa213b77f94baa7d27ce0e4c626e780513826ad"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\auv_ga_qrdqn_w_radi.py",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\code\\auv_ga_qrdqn_w_radi.py",
+    "sha256": "3d14b4f7985a7a506ca724354ef1f82b290b6fc2bd6694e08fa309c8c3923e95"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\auv_mm_ga_w_radi.py",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\code\\auv_mm_ga_w_radi.py",
+    "sha256": "91408cf3b155a6e6aaeb8f6489359f77d1f35a74782d81e8d4d56520bc028112"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\communication_routing.py",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\code\\communication_routing.py",
+    "sha256": "52629a8ec02b57c6e2514661589ba08cb6c22a8b015de61df5a07ec3570bf8d9"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\radius_strategy_cli.py",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\code\\radius_strategy_cli.py",
+    "sha256": "f45b0ffb3476a6643aacf2fc3710c37cdc97e1fbe455f89143cef43aab36ab47"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\build_requested_charts.py",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\scripts\\build_requested_charts.py",
+    "sha256": "fa17d6f5925452a12b8155b0dabd2fc11a9844458c5e1302013a33fc91e1cd92"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\create_dqn_review_pdf.py",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\scripts\\create_dqn_review_pdf.py",
+    "sha256": "378d7452e20ec79e071beba603bd97d74751815f5be306614386fce228e49f75"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\create_ga_strategy_pdf.py",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\scripts\\create_ga_strategy_pdf.py",
+    "sha256": "2f5c12c032d2ee1ac94c8d1e7a24c9a9ad8ec344df115a54d1c8ba9b1ccb2f4b"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\plot_radius_methods.py",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\scripts\\plot_radius_methods.py",
+    "sha256": "2b1b591c89807e4f6e795ca08cda0b3a6f6df07f3ecd33627455f3e7dac13242"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\run_radius_comparison.py",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\scripts\\run_radius_comparison.py",
+    "sha256": "fb3f32bc87a8a670a4a347799014411bb17160136fe9b35395a017220810a2a8"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\test_communication_routing.py",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\tests\\test_communication_routing.py",
+    "sha256": "12821d9185e0212a098b692260170e32df6c13eb9051861c8dda9e82e1eb4dcc"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\RADIUS_USAGE.txt",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\docs\\RADIUS_USAGE.txt",
+    "sha256": "f13414a9c9760ea7f16e7d08351aa95e360d06be2fc0e9ef20446e9d08d1a0ca"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_30nodes_5to9auvs_20scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_30nodes_5to9auvs_20scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_40nodes_6_7_12scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_40nodes_6_7_12scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_40nodes_sweep_12scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_40nodes_sweep_12scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_50nodes_10auvs_12scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_50nodes_10auvs_12scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_50nodes_12auvs_12scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_50nodes_12auvs_12scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_50nodes_14auvs_12scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_50nodes_14auvs_12scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_50nodes_16auvs_12scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_50nodes_16auvs_12scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_50nodes_5auvs_12scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_50nodes_5auvs_12scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_50nodes_6auvs_12scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_50nodes_6auvs_12scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_50nodes_7auvs_12scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_50nodes_7auvs_12scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_50nodes_8auvs_12scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_50nodes_8auvs_12scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_60nodes_7auvs_10scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_60nodes_7auvs_10scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_60nodes_sweep_10scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_60nodes_sweep_10scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\seed45_70nodes_sweep_10scenarios\\code",
+    "new": "C:\\mAUVs-first-code-1\\QRDQN-for-multi-AUVs-task-allocation\\archive\\experiment_snapshots\\seed45_70nodes_sweep_10scenarios\\code",
+    "purpose": "Immutable historical experiment snapshot"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\GA_thuong_chien_luoc_va_prompt_slide.pdf",
+    "new": "C:\\mAUVs-first-code-1\\result\\nhan_xet\\GA_thuong_chien_luoc_va_prompt_slide.pdf"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\Nhan_xet_DQN_va_nguyen_nhan_toi_uu_kem.pdf",
+    "new": "C:\\mAUVs-first-code-1\\result\\nhan_xet\\Nhan_xet_DQN_va_nguyen_nhan_toi_uu_kem.pdf"
+  },
+  {
+    "old": "C:\\mAUVs-first-code-1\\result\\TONG_HOP_KET_QUA_SEED45.pdf",
+    "new": "C:\\mAUVs-first-code-1\\result\\reports\\TONG_HOP_KET_QUA_SEED45.pdf"
+  }
+]

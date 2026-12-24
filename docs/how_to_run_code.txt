@@ -1,0 +1,128 @@
+Run commands from this project directory, with the environment activated.
+
+Directed-mEAX + VND + LKH (updated workflow PDF):
+MM-GA now defaults to tournament parent selection (size 5). The second
+parent excludes clones of the first when a different route structure exists.
+Use --parent-selection random to reproduce the original selection strategy;
+--tournament-size sets the tournament count (capped for small populations).
+python code/auv_mm_ga.py --dataset-dir ../dataset --scenario-id 0 --seed 42
+python code/compare_mm_ga.py --seeds 42 43 44 --output ../result/mm_ga_comparison_42_43_44
+The comparison regenerates one 20-sensor / 4-AUV scenario (dataset seed 42)
+unless --dataset-dir and --scenario-ids specify existing frozen matrices.
+Ordinary GA: population 100, 150 generations. MM-GA: population 100,
+150 parent-pair iterations, at most 8 E-sets and 2 selected children per pair.
+Both use native LKH with 2 runs in the comparison (including MM-GA elite).
+Standalone MM-GA uses 1 regular / 3 elite runs. M1-M5 are implemented;
+VND examines at most 2000 candidate moves per child and 200 on restart.
+Both algorithms now use exactly the same first-routing.py initialization:
+40/40/20 clustering / greedy assignment / random, same population size,
+same optimizer seed, and same native LKH runs. MM-GA converts assignments
+to ordered LKH tours without VND or deduplication before iteration zero.
+The comparison checks assignment hashes, route hashes and initial makespans
+for exact equality, and saves the checks in each solution.json.
+Population pruning uses objective rank plus 0.2 * directed-edge diversity rank.
+Restart after 30 stagnant iterations keeps 60 percent of the population.
+Optional two-step elite ejection search: --ejection-budget 2000 in auv_mm_ga.py;
+disabled by default. Time limit is cooperative and cannot interrupt native LKH.
+Outputs: results.csv, convergence.csv, summary.json, comparison.png/svg,
+convergence_time.png, per-seed solutions and native routing audit records.
+These are paired outcome/runtime comparisons with different search budgets;
+generation and parent-pair iteration are not equivalent units of computation.
+
+Standalone GA from presentation slides 35-44:
+python code/auv_ga.py --dataset-dir ../dataset --scenario-id 0 --route-backend lkh
+Defaults: population 100, 150 generations, 40/40/20 initialization,
+tournament 5, crossover 0.85, mutation 0.25, local search every 5 generations
+and on the last generation, 5 LKH runs for the standalone CLI.
+Native LKH is now required by default for GA, NDQN and QRDQN. The comparison
+runner uses 2 LKH runs for all three methods, including DQN reward evaluation.
+It does not silently fall back. See LKH_IMPLEMENTATION.md for the native build
+and routing_audit.json evidence. Legacy shared/auto modes are diagnostic only.
+
+Default experiment from the requested parameter table:
+python scripts/run_default.py
+python scripts/run_default.py --n-auvs 2 --grid-size 300
+python scripts/run_default.py --n-auvs 5 --grid-size 250 --device cpu
+python scripts/run_default.py --seed 42 --seeds 7 13 2026 --repeats 3
+python scripts/run_default.py --models ga ndqn --seed 42 --repeats 3
+
+The default runner now compares GA, NDQN and QRDQN. --models all is the default.
+Without --seeds, scenario i uses optimizer seed (--seed + i) for every method.
+With --seeds, each scenario is optimized with each explicit seed by all methods.
+E.g. --repeats 3 --seeds 7 13 2026 means 9 runs per method (27 total).
+Dataset seeds remain --seed + scenario_id. See COMPARISON_GUIDE.md.
+
+Standalone GA budget: --ga-pop 100 --ga-generations 150.
+DRL initialization: --drl-ga-pop 20 --drl-ga-generations 30; --timesteps 10000.
+Shared route evaluator: --route-passes 2 for all methods; HPO is off.
+These are different search budgets, not equal-compute comparisons.
+
+Defaults: 20 sensors (plus depot), 4 AUVs, 100 m grid, 1000 m per side,
+AUV speed 1 m/s, current component limit 0.8 m/s, communication radius 100 m,
+30 independent seeded scenarios/training runs for each selected model.
+The fixed 1000 m space cannot be changed through this runner. Standard and
+massive generators both use this fixed space for newly generated data.
+Allowed controls: --n-auvs positive integer; --grid-size any value in 80..300 m.
+Grid limit 300 follows the written request rather than the image's 250 limit.
+For non-divisors such as 300 m, the last cell is shortened at the 1000 m boundary.
+Other optional controls: --n-nodes positive integer (must fit the grid), --auv-speed 1..3,
+--current-max 0.2..1, --comm-radius 100..300.
+--repeats 1 --timesteps 12 can be used for a smoke test.
+Raw results: ../result/default_experiment/training/makespan_results.csv.
+Mean/std and failure counts: summary.csv and summary.json in the output folder.
+Seed and matrix records: training/seed_schedule.json and training/run_config.json.
+Figures in plots/: convergence.png and convergence_progress.png (all algorithms
+on one shared own-budget percentage axis), comparison.png (paired final makespan/runtime).
+Plots use best-so-far makespan, with raw histories in per-run convergence.csv
+and plots/convergence_raw.csv. Aggregates use common successful pairs only.
+Use --output to keep different configurations in separate folders.
+
+1. Install dependencies and run tests:
+python -m pip install -r requirements.txt
+$env:PYTHONPATH = "code"
+    python -m unittest discover -s tests -v
+
+2. Generate data (n_nodes is the number of sensors, excluding depot):
+python code/generate_dataset.py --n_scenarios 10 --n_nodes 20 --n_auvs 4 --output_dir ../dataset
+python code/generate_massive_dataset.py --n_scenarios 10 --n_nodes 60 --n_auvs 12 --output_dir ../dataset_massive/different_auv/n12
+
+Optional physical controls:
+--auv_speed 1.5 --current_max 0.4 --grid_size 200 --base_seed 42
+Depot is fixed at grid cell (0,0,0); matrix row/column 0 represents the depot.
+New data uses N+1 matrix rows while n_nodes remains N.
+
+3. Train both models, with the same default GA/training budget:
+python code/train_model.py --timesteps 10000 --dataset ../dataset --output ../result/makespan --device auto
+python code/train_model.py --timesteps 10000 --dataset ../dataset_massive --dataset-type all --output ../result/massive
+
+Select one model:
+python code/train_model.py --timesteps 10000 --dataset ../dataset --models ndqn
+python code/train_model.py --timesteps 10000 --dataset ../dataset --models qrdqn
+
+Opt-in HPO (off for both models by default):
+python code/train_model.py --timesteps 10000 --dataset ../dataset --hpo all --n-hpo-trials 10 --hpo-timesteps 2000
+GA settings: --ga-pop 20 --ga-gen 30. Use --seed to repeat an experiment.
+
+4. Run one scenario directly:
+python code/auv_ga_ndqn.py --dataset_dir ../dataset --scenario_id 0 --total_steps 10000 --device cpu
+python code/auv_qrdqn_ga.py --dataset_dir ../dataset --scenario_id 0 --total_steps 10000 --device cpu
+For direct model scripts, --hpo is a flag and --n_hpo_trials uses underscores.
+
+5. Run comparison figures or massive experiments:
+python scripts/run_experiment.py --fig fig6 --n_repeats 3 --total_steps 10000 --device auto
+python scripts/run_experiment.py --fig all --n_repeats 3 --total_steps 10000
+python scripts/run_experiment.py --experiment massive_all_algorithms --dataset_dir ../dataset_massive --total_steps 10000
+
+Without --dataset_dir, standard figures generate paired scenarios automatically.
+With --dataset_dir, the dataset must contain the sensor counts requested by the figure.
+Fig4 now compares actual currents with zero currents. Fig9 does not artificially
+scale delays: communication radius has no effect in a travel-only objective.
+
+Outputs:
+- makespan_results.csv: best feasible, policy and GA makespans (seconds).
+- best_solution.json: assignment, closed routes, makespan and solution source.
+- best_model/best_model.zip: best evaluated neural policy.
+- final_model.zip, checkpoints/, tensorboard/ and training_config.json.
+
+Old energy-model checkpoints must be retrained. get_best_strategy() now returns
+(allocation, makespan_s, route_results), with no energy or duplicated cost value.

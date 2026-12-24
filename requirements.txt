@@ -1,0 +1,9 @@
+numpy
+torch
+gymnasium
+stable-baselines3==2.9.2
+sb3-contrib==2.9.2
+optuna
+pandas
+matplotlib
+tensorboard

@@ -1,0 +1,78 @@
+LOCATION UPDATE: implementation is in code/, chart/report runners in scripts/, tests in tests/.
+Run commands below from the workspace parent, using the new paths.
+
+COMMUNICATION RADIUS: MULTI-SHELL SAMPLING + LOOK-AHEAD GREEDY
+
+REQUESTED CHARTS (seeds 42, 43, 44)
+  python QRDQN-for-multi-AUVs-task-allocation/scripts/build_requested_charts.py
+Only five current images are kept in result/charts:
+  01_radius_effect.png: paired with/without radius for each method and seed.
+  02_convergence_radi.png: optimizer time convergence, three radi methods.
+  02_makespan_radi.png: final radius makespan, three methods per seed.
+  03_convergence_normal.png: time convergence, GA/MM-GA/GA-NDQN/GA-QRDQN.
+  03_makespan_normal.png: center makespan, four methods per seed.
+Old rendered images are moved to result/charts_archive; reports, ablation outputs and raw runs are preserved.
+Radius is post-processing only. Its convergence chart explicitly shows the
+center optimizer objective, not a separately trained radius objective.
+Time axes use recorded elapsed seconds from separate experiment executions;
+search budgets differ. Sources are recorded in charts/chart_sources.json.
+
+Run from C:\mAUVs-first-code-1 using the existing project's Python environment.
+The three *_w_radi.py files are strategy entry points. Shared implementation:
+  communication_routing.py: sampling, coverage, shortest paths and execution.
+  radius_strategy_cli.py: strategy invocation / saved-solution loading and output.
+The original A* source is unchanged.
+
+Run a strategy and then post-process its fixed ordered routes:
+  python QRDQN-for-multi-AUVs-task-allocation/code/auv_mm_ga_w_radi.py --dataset-dir DATASET --scenario-id 0 --radius 200 --output-dir OUTPUT
+  python QRDQN-for-multi-AUVs-task-allocation/code/auv_ga_ndqn_w_radi.py --dataset-dir DATASET --scenario-id 0 --radius 200 --total-steps 10000 --output-dir OUTPUT
+  python QRDQN-for-multi-AUVs-task-allocation/code/auv_ga_qrdqn_w_radi.py --dataset-dir DATASET --scenario-id 0 --radius 200 --total-steps 10000 --output-dir OUTPUT
+
+Reuse saved routes, without optimizer/training:
+  python QRDQN-for-multi-AUVs-task-allocation/code/auv_mm_ga_w_radi.py --dataset-dir DATASET --scenario-id 0 --solution-json SOLUTION.json --radius 200 --output-dir OUTPUT
+The same --solution-json option works for all three entry points.
+Saved MM-GA ordered route lists and GA/DRL visit_order dictionaries are supported.
+Use the dataset that produced the saved solution. A saved matrix hash, when
+present, is checked; otherwise the caller must ensure instance identity.
+
+Uniform radius: --radius METRES. Omit to use dataset comm_radius_m.
+Per-sensor radius: --radii-json FILE with {"1": 100, "2": 200, ...}.
+Do not pass --radius and --radii-json together. Negative/nonfinite radii fail.
+
+Behavior:
+- Fixed assignment and original sensor order. Radius does not change training
+  rewards, GA fitness, chromosome representation or route optimization.
+- At most 49 raw Fibonacci samples: center, 0.5R/8, 0.8R/16, R/24.
+  If the valid ball contains <=49 grids, use every valid grid instead.
+- Snap only to valid grids inside coverage. Deduplicate physical grid IDs.
+  Share sampled grids with other sensors they cover (candidate lists can then
+  exceed 49). Full coverage is computed against every sensor.
+- Look-ahead score is current->q plus q->next-uncollected-sensor candidate;
+  the next sensor is determined after hypothetical opportunistic collection.
+  If no sensor remains, use q->depot. Ties: more new sensors, then smaller ID.
+- Collect only at chosen waypoints, only sensors assigned to that AUV.
+  No cross-AUV handoff and no collection along intermediate path vertices.
+- Collect assigned sensors already covered at depot by default; disable with
+  --no-depot-collection. Empty AUV has zero time.
+- Directed single-source Dijkstra uses the existing graph transition-time
+  function and the SAME scenario current field. Lazy per-source caches are
+  local to each processing instance. No regeneration of the environment.
+- Compare center-only and greedy execution on this same shortest-path model.
+  Default: choose center-only per AUV when greedy is slower. Disable via
+  --no-center-fallback. Center fallback serves sensors at their own centers.
+- Growing radius does not guarantee monotone greedy quality.
+
+Outputs in OUTPUT:
+  center_solution.json: original optimizer routes and makespan.
+  communication_solution.json: actual makespan, per-AUV times, waypoints,
+    served_at sensor records, greedy and center costs, selected source,
+    candidates, coverage, physical grid coordinates and timing counters.
+  center_strategy/: DRL training artifacts when training is requested.
+Grid IDs are different from sensor IDs. Original optimizer makespan is kept
+separately from center_makespan_s recomputed on the Dijkstra graph.
+Physical intermediate path vertices are not exported in this implementation.
+
+Tests (tiny fixtures only, no experiment seeds):
+  cd QRDQN-for-multi-AUVs-task-allocation
+  $env:PYTHONPATH = "code"
+  .\.venv\Scripts\python.exe -m unittest discover -s tests -p test_communication_routing.py -v
